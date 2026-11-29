@@ -4,9 +4,8 @@ const mongoose = require('mongoose');
 
 const app = express();
 const PORT = process.env.PUERTO || process.env.PORT || 8080;
-const URL_BD = process.env.URL_BD || 'mongodb://127.0.0.1:27017/eventos';
 
-mongoose.connect(URL_BD)
+mongoose.connect(process.env.URL_BD || 'mongodb://127.0.0.1:27017/eventos')
     .then(() => console.log('Conectado a MongoDB'))
     .catch(err => console.error('Error conectando a MongoDB:', err));
 

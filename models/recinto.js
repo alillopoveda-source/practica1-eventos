@@ -1,10 +1,10 @@
-const mongoose = require('mongoose');
+const { Schema, model } = require('mongoose');
 
-const recintoSchema = new mongoose.Schema({
+const recintoSchema = new Schema({
     nombre: { type: String, required: true, minlength: 5 },
     direccion: { type: String, required: true, minlength: 10 },
     localidad: { type: String, required: true, minlength: 3 },
-    aforoMaximo: { type: Number }
+    aforoMaximo: Number
 });
 
-module.exports = mongoose.model('recintos', recintoSchema);
+module.exports = model('recintos', recintoSchema);
